@@ -1,0 +1,18 @@
+<section class="page-header"><div class="container"><h1>Books</h1><p class="mb-0 text-secondary">Explore the library collection and check book availability.</p></div></section>
+<section class="container py-5">
+  <form class="row g-2 mb-4" ng-submit="vm.load()">
+    <div class="col-md-8 col-lg-6"><input type="search" class="form-control form-control-lg" placeholder="Search by title, author, or category" ng-model="vm.query"></div>
+    <div class="col-auto"><button class="btn btn-primary btn-lg" type="submit">Search</button></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary btn-lg" type="button" ng-click="vm.query=''; vm.load()">Clear</button></div>
+  </form>
+  <div class="loading-state" ng-if="vm.loading"><div class="text-center"><div class="spinner-border mb-2"></div><div>Loading books...</div></div></div>
+  <div class="row g-4" ng-if="!vm.loading && vm.books.length">
+    <div class="col-sm-6 col-lg-4" ng-repeat="book in vm.books">
+      <article class="card book-card"><div class="card-body">
+        <span class="book-meta text-uppercase fw-semibold">{{book.category}}</span><h2 class="book-title mt-2">{{book.title}}</h2>
+        <p class="book-meta">by {{book.author}}</p><hr><div class="d-flex justify-content-between align-items-center mt-auto"><small class="text-secondary">ISBN: {{book.isbn}}</small><span class="badge rounded-pill" ng-class="book.available ? 'badge-available' : 'badge-issued'">{{book.available ? 'Available' : 'Issued'}}</span></div>
+      </div></article>
+    </div>
+  </div>
+  <div class="empty-state panel-card bg-white" ng-if="!vm.loading && !vm.books.length"><div class="fs-2">📚</div><h2 class="h5 mt-2">No books found</h2><p class="mb-0">Try a different title, author, or category.</p></div>
+</section>

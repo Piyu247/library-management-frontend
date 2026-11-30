@@ -1,0 +1,19 @@
+<section class="page-header"><div class="container"><h1>Student Borrowing</h1><p class="mb-0 text-secondary">Select your profile, request an available book, and see your borrowing status.</p></div></section>
+<section class="container py-5">
+  <div class="loading-state" ng-if="vm.loading"><div class="text-center"><div class="spinner-border mb-2"></div><div>Loading borrowing details...</div></div></div>
+  <div ng-if="!vm.loading">
+    <div class="card panel-card mb-5"><div class="card-body p-4"><h2 class="h4 section-heading">Request a book</h2><p class="text-secondary">Your request will be sent to the librarian for approval.</p>
+      <form class="row g-3 align-items-end" ng-submit="vm.borrow()">
+        <div class="col-md-5"><label class="form-label">Student</label><select class="form-select" ng-model="vm.selectedStudentId" ng-options="student.id as student.name for student in vm.students"><option value="">Select student</option></select></div>
+        <div class="col-md-5"><label class="form-label">Available book</label><select class="form-select" ng-model="vm.selectedBookId" ng-options="book.id as (book.title + ' — ' + book.author) for book in vm.books | filter:{available:true}"><option value="">Select book</option></select></div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit" ng-disabled="vm.submitting"><span ng-if="!vm.submitting">Send Request</span><span ng-if="vm.submitting">Sending...</span></button></div>
+      </form>
+    </div></div>
+
+    <div class="d-flex align-items-end justify-content-between mb-3"><div><h2 class="section-heading h3 mb-1">My borrowed books</h2><p class="text-secondary mb-0">Choose a student above to view their requests and return status.</p></div><button class="btn btn-outline-primary" ng-click="vm.load()">Refresh</button></div>
+    <div class="card panel-card overflow-hidden"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th class="ps-4">Book</th><th>Status</th><th>Issue date</th><th>Return date</th></tr></thead><tbody>
+      <tr ng-repeat="record in vm.records | filter:{userId:vm.selectedStudentId}"><td class="ps-4 fw-semibold">{{vm.bookTitle(record.bookId)}}</td><td><span class="badge rounded-pill" ng-class="{'badge-pending':record.status==='PENDING','badge-approved':record.status==='APPROVED','badge-returned':record.status==='RETURNED'}">{{record.status}}</span></td><td>{{record.issueDate || '—'}}</td><td>{{record.returnDate || 'Not returned'}}</td></tr>
+      <tr ng-if="!(vm.records | filter:{userId:vm.selectedStudentId}).length"><td colspan="4" class="text-center text-secondary py-4">No borrowing records for this student yet.</td></tr>
+    </tbody></table></div></div>
+  </div>
+</section>

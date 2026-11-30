@@ -1,0 +1,5 @@
+<section class="container"><div class="login-wrap"><div class="card login-card"><div class="card-body p-4 p-md-5">
+  <div class="text-center mb-4"><div class="fs-1">📖</div><h1 class="h3 section-heading mb-1">Librarian login</h1><p class="text-secondary mb-0">Access the library management dashboard.</p></div>
+  <form ng-submit="vm.login()"><div class="mb-3"><label class="form-label">Username</label><input class="form-control" required autocomplete="username" ng-model="vm.credentials.username" placeholder="Enter username"></div><div class="mb-4"><label class="form-label">Password</label><input type="password" class="form-control" required autocomplete="current-password" ng-model="vm.credentials.password" placeholder="Enter password"></div><button class="btn btn-primary w-100" type="submit">Login</button></form>
+  <div class="alert alert-light border mt-4 mb-0 small"><strong>Demo credentials:</strong><br>Username: <code>admin</code><br>Password: <code>admin123</code></div>
+</div></div></div></section>

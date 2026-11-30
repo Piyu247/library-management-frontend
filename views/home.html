@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <p class="text-uppercase fw-semibold small mb-2">Knowledge made simple</p>
+        <h1 class="display-4">Your college library, organized online.</h1>
+        <p class="mt-3 mb-4">Browse the collection, check availability, and request books in a few simple steps. Librarians can manage every loan from one dashboard.</p>
+        <a class="btn btn-light btn-lg me-2 mb-2" href="#/books">Browse Books</a>
+        <a class="btn btn-outline-light btn-lg mb-2" href="#/student">Borrow a Book</a>
+      </div>
+      <div class="col-lg-4">
+        <div class="hero-card">
+          <div class="display-5">Easy</div>
+          <p class="mb-3 text-white-50">A clear system for students and librarians.</p>
+          <div class="d-flex gap-3"><span>📚 Browse</span><span>✓ Request</span><span>↺ Return</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex align-items-end justify-content-between mb-4">
+    <div><p class="text-primary fw-semibold small text-uppercase mb-1">Library collection</p><h2 class="section-heading mb-0">Featured books</h2></div>
+    <a href="#/books" class="btn btn-outline-primary">View all books</a>
+  </div>
+  <div class="loading-state" ng-if="vm.loading"><div class="text-center"><div class="spinner-border mb-2"></div><div>Loading books...</div></div></div>
+  <div class="row g-4" ng-if="!vm.loading">
+    <div class="col-md-6 col-lg-4" ng-repeat="book in vm.books">
+      <div class="card book-card"><div class="card-body">
+        <span class="book-meta text-uppercase fw-semibold">{{book.category}}</span>
+        <h3 class="book-title mt-2">{{book.title}}</h3>
+        <p class="book-meta mb-3">by {{book.author}}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center"><small>ISBN: {{book.isbn}}</small><span class="badge rounded-pill" ng-class="book.available ? 'badge-available' : 'badge-issued'">{{book.available ? 'Available' : 'Issued'}}</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-4"><div class="row g-4 text-center">
+  <div class="col-md-4"><div class="p-4"><div class="fs-2 mb-2">🔎</div><h3 class="h5">Find a book</h3><p class="text-secondary mb-0">Search by title, author, or category.</p></div></div>
+  <div class="col-md-4"><div class="p-4"><div class="fs-2 mb-2">📝</div><h3 class="h5">Request online</h3><p class="text-secondary mb-0">Submit a borrow request in seconds.</p></div></div>
+  <div class="col-md-4"><div class="p-4"><div class="fs-2 mb-2">📋</div><h3 class="h5">Track status</h3><p class="text-secondary mb-0">Know if your request is pending or issued.</p></div></div>
+</div></section>
