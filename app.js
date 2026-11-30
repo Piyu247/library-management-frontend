@@ -3,7 +3,7 @@
  * API_BASE_URL: 'https://your-backend.onrender.com/api'
  */
 var APP_CONFIG = {
-  API_BASE_URL: 'http://localhost:8080/api'
+  API_BASE_URL: 'https://library-management-backend-p4w6.onrender.com/api'
 };
 
 (function () {
